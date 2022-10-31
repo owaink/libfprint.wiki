@@ -2,3 +2,16 @@ This is everything we know about Goodix implementation of fingerprint scanning, 
 
 # Goodix Devices
 Goodix devices are primarily found as embedded sensors in mobile devices like laptops and smartphones. We mostly focus on laptops here, but most of this should translate to smartphones or other devices if needed. The sensors we are working on primarily communicate over USB, though some do use SPI instead. Based on [this page](https://www.goodix.com/en/product/sensors/fingerprint_sensors/capacitive_fingerprint_sensors), future devices will most likely use SPI. Goodix devices are identified by their vendor ID of 27C6. If you have a different vendor ID, this project is likely of very little use to you. The specific device is then identified by it's device ID, such as 532D found on the Dell XPS 13 2-in-1 (7390), which is the device the writer of this documentation has. You can see a full list of the tracked devices in the #readme section of the community discord.
+
+# Encrypted Traffic
+Some devices encrypt their traffic, making it much more difficult to reverse engineer. All devices with encryption discovered so far use TLS with a preshared key to encrypt the traffic. Once that preshared key is known, you can see the traffic clearly. There are a few ways of getting around this:
+
+### Crack the preshared key that is already present
+By determining the preshared key already on the scanner, we could listen into the traffic on every device. This has obvious security implications, so we won't go into detail here to prevent our efforts from undermining the security of Windows users. It has reportedly been cracked, but we don't recommend this option. If you are looking to dual boot Windows and Linux, this is the only option that allows the scanner to work on both without constant reflashing of firmware.
+
+### Overwrite the preshared key with a known one
+Goodix devices use a Trust on First Use model, meaning the preshared key is provided by the driver when it is first initialized. By changing the preshared key after it has been generated, but before it has been transmitted to the device, we can provide a known preshared key for the device to use until the next time it is initialized (like when the driver is reinstalled). This is the preferred way of working around encryption.
+
+### Disable encryption all together
+The Windows driver reads a few registry keys when it is loaded, with a few debug options that can be enabled. This option hasn't been thoroughly explored and likely won't be since a working method already exists. It may be discovered incidentally through further reverse engineering of the Windows driver
+
