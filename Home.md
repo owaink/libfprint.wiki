@@ -22,6 +22,6 @@ Thankfully, no! Since this project is focused specifically on Goodix devices, th
 A significant amount of reverse engineering has been done on many different devices, so there are a lot of good footholds for more development to take place. As of right now (10/30/2022), the most common roadblock is that Goodix scanners have too low of a resolution to work with the recognition algorithm Libfprint uses, so a new one needs to be developed. You can see current status of your specific driver here **TODO**
 
 # How can I help?
-Any way you can think of to contribute to the project is appreciated. At the moment (10/30/2022), more work needs to be done on reversing sensors, documenting the project, developing device specific drivers, and developing the low resolution matching algorithm need for our devices.
+Any way you can think of to contribute to the project is appreciated. At the moment (10/30/2022), more work needs to be done on reversing sensors, documenting the project, developing device specific drivers, and developing the low resolution matching algorithm need for our devices. Ask in the community discord for specifics
 
  
