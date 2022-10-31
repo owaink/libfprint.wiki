@@ -16,3 +16,9 @@ After that you've got everything working, you need to stop the VM. Start the Wir
 If you are not successful to enroll your finger on your VM you can try to do that on Windows installed on your HDD / SDD. The instructions are more or less the same as Linux. So you should read them before. You need to install Wireshark and a Windows VM like on Linux. But instead of loading module usbmon you need to install USBPcap. It's already included in the wireshark installer. You just need to check it in the additional components of Wireshark. After that, instructions are the same as Linux.
 
 If you are still not able to enroll your finger in the VM you can try to uninstall / reinstall the drivers for your device directly on the host while capturing the USB traffic. But please consider that you should always try to install Windows in a VM before using that method. 
+
+
+# Wireshark Tools
+You can find some wireshark packet dissectors here:
+
+https://github.com/mpi3d/goodix-fp-dump/tree/master/wireshark
