@@ -1,5 +1,6 @@
 # I want to use my Goodix fingerprint scanner, how do I do it?!?!
 Hold your horse's, buckaroo. This project is nowhere near ready for even beta use, let alone daily use. Some drivers """work""", but haven't been tested for stability, security, usability, etc, etc. Other drivers are being developed and may not compile. Even more drivers haven't been started yet, and some we haven't heard of yet and are completely untracked.
+
 **tl;dr: This won't make your scanner work _yet_**
 
 # What is this project?
