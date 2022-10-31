@@ -18,10 +18,10 @@ The Windows driver reads a few registry keys when it is loaded, with a few debug
 # Protocol
 Goodix devices use a client-server model for communicating with the driver. The driver can send a request to the device, the device will usually respond with an acknowledgement packet, then it will process the request. For example:
 
-> (> indicates driver to device, < indicates device to driver)
-> \> GET_FIRMWARE_VERSION (A command to the device)
-> < ACK (Acknowledgement that the 
-> < GF5298_GM168SEC_APP_13016
+(> indicates driver to device, < indicates device to driver)
+\> GET_FIRMWARE_VERSION (A command to the device)
+< ACK (Acknowledgement that the device received the command)
+< GF5298_GM168SEC_APP_13016 (Some sort of reply)
 
  
 This communication is wrapped in the USB protocol and sent in URBs. For fingerprint images, it is also wrapped in TLS encryption as discussed above.
@@ -29,7 +29,7 @@ This communication is wrapped in the USB protocol and sent in URBs. For fingerpr
 The list of known commands are as follows:
 
 * GOODIX_CMD_NOP (0x00):
-        This command tells the scanner to do nothing, likely used to test communication without actually doing anything. The scanner will just send back an ACK
+**This command tells the scanner to do nothing, likely used to test communication without actually doing anything. The scanner will just send back an ACK
     
     GOODIX_CMD_MCU_GET_IMAGE (0x20):
         Ask the scanner to return an image, sent back encrypted through TLS
