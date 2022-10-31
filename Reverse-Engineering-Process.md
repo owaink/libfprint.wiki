@@ -1,6 +1,6 @@
 Most devices have been reverse engineered by passing the device through to a Windows VM, then capturing the traffic with Wireshark. You can follow this process to try to capture the traffic:
 
-###Sniffing USB traffic on Linux
+### Sniffing USB traffic on Linux
 
 First, you need to sniff the USB (or SPI) traffic of the initialization process of your device.
 To do that, you need to install Wireshark (sudo apt install wireshark on Debian and its derivates). Then you need to load the usbmon module (sudo modprobe usbmon).
