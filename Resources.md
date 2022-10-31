@@ -15,3 +15,5 @@ https://github.com/mpi3d/sigfm
 Reverse engineering the Goodix protocol:
 https://blog.th0m.as/misc/fingerprint-reversing/
 
+Closed source goodix driver:
+https://launchpad.net/libfprint-2-tod1-goodix
