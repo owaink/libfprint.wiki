@@ -28,67 +28,30 @@ This communication is wrapped in the USB protocol and sent in URBs. For fingerpr
 
 The list of known commands are as follows:
 
-* GOODIX_CMD_NOP (0x00):
-**This command tells the scanner to do nothing, likely used to test communication without actually doing anything. The scanner will just send back an ACK
-    
-    GOODIX_CMD_MCU_GET_IMAGE (0x20):
-        Ask the scanner to return an image, sent back encrypted through TLS
-    
-    GOODIX_CMD_MCU_SWITCH_TO_FDT_DOWN (0x32)
-        Start listening for when a finger is placed on the scanner
-    GOODIX_CMD_MCU_SWITCH_TO_FDT_UP (0x34)
-        Start listneing for when a finger is removed from the scanner
-    
-    GOODIX_CMD_MCU_SWITCH_TO_FDT_MODE (0x36)
-        Unknown
-    GOODIX_CMD_NAV_0 (0x50)
-        Unknown, sent before getting an empty image. Might be related to swipe navigation like on a smartphone? Windows driver doesn't appear to use it
-    GOODIX_CMD_MCU_SWITCH_TO_SLEEP (0x60)
-        Put the scanner in a low power state, appears to be woken up with a GOODIX_CMD_QUERY_MCU_STATE
-    
-    GOODIX_CMD_MCU_SWITCH_TO_IDLE_MODE (0x70)
-        Put the scanner into idle mode to save power
-    
-    GOODIX_CMD_WRITE_SENSOR_REGISTER (0x80)
-        Send a number to the scanner, this is done once before and once after asking for an image from the device, not sure why
-        03 e9 is sent before image is captured
-        02 ea is sent after image is captured
-        
-    
-    GOODIX_CMD_READ_SENSOR_REGISTER (0x82)
-        Retrieve value from scanner's register, this is done only once when the scanner is first initilized
-    
-    GOODIX_CMD_UPLOAD_CONFIG_MCU (0x90)
-        Upload the config for the scanner, the config is just a binary blob, not sure what we are configuring here so its just copied from the windows driver
-    
-    GOODIX_CMD_SET_POWERDOWN_SCAN_FREQUENCY (0x94)
-        Unused
-    
-    GOODIX_CMD_ENABLE_CHIP (0x96)
-        Unused
-    
-    GOODIX_CMD_RESET (0xa2)
-        Reset the sensor, MCU, and/or the copy(?) depending on which flags are set
-    
-    GOODIX_CMD_READ_OTP (0xa6)
-        Get the one time password from the scanner so we can start TLS communication
-    
-    GOODIX_CMD_FIRMWARE_VERSION (0xa8)
-        Gives the string of the current firmware the scanner is running
-    
-    GOODIX_CMD_QUERY_MCU_STATE (0xae)
-        Get the current state of the scanner?
-    GOODIX_CMD_ACK (0xb0)
-        Acknowledge
-    GOODIX_CMD_REQUEST_TLS_CONNECTION (0xd0)
-        Setup secure communication
-    GOODIX_CMD_TLS_SUCCESSFULLY_ESTABLISHED (0xd4)
-        Make sure TLS is working
-    GOODIX_CMD_PRESET_PSK_WRITE (0xe0)
-        Write a new preshared key
-    GOODIX_CMD_PRESET_PSK_READ (0xe4)
-        Checks that the preshared key defined when the firmware was uploaded to the scanner matches what the driver expects
-    GOODIX_CMD_WRITE_FIRMWARE (0xf0)
-        Write firmware to the device, used to update to new firmware or reset the psk if it isn't known
-    GOODIX_CMD_CHECK_FIRMWARE (0xf4)
-        Check the offset, length, and checksum of the firmware on the scanner
+* GOODIX_EP_IN_MAX_BUF_SIZE (0x10000)
+* GOODIX_EP_OUT_MAX_BUF_SIZE (0x40)
+* GOODIX_NULL_CHECKSUM (0x88)
+* GOODIX_FLAGS_MSG_PROTOCOL (0xa0)
+* GOODIX_FLAGS_TLS (0xb0)
+* GOODIX_FLAGS_TLS_DATA (0xb2)
+* GOODIX_CMD_NOP (0x00)
+* GOODIX_CMD_MCU_GET_IMAGE (0x20)
+* GOODIX_CMD_MCU_SWITCH_TO_FDT_DOWN (0x32)
+* GOODIX_CMD_MCU_SWITCH_TO_FDT_UP (0x34)
+* GOODIX_CMD_MCU_SWITCH_TO_FDT_MODE (0x36)
+* GOODIX_CMD_NAV_0 (0x50)
+* GOODIX_CMD_MCU_SWITCH_TO_IDLE_MODE (0x70)
+* GOODIX_CMD_WRITE_SENSOR_REGISTER (0x80)
+* GOODIX_CMD_READ_SENSOR_REGISTER (0x82)
+* GOODIX_CMD_UPLOAD_CONFIG_MCU (0x90)
+* GOODIX_CMD_SET_POWERDOWN_SCAN_FREQUENCY (0x94)
+* GOODIX_CMD_ENABLE_CHIP (0x96)
+* GOODIX_CMD_RESET (0xa2)
+* GOODIX_CMD_READ_OTP (0xa6)
+* GOODIX_CMD_FIRMWARE_VERSION (0xa8)
+* GOODIX_CMD_QUERY_MCU_STATE (0xae)
+* GOODIX_CMD_ACK (0xb0)
+* GOODIX_CMD_REQUEST_TLS_CONNECTION (0xd0)
+* GOODIX_CMD_TLS_SUCCESSFULLY_ESTABLISHED (0xd4)
+* GOODIX_CMD_PRESET_PSK_WRITE (0xe0)
+* GOODIX_CMD_PRESET_PSK_READ (0xe4)
