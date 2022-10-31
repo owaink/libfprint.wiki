@@ -4,7 +4,7 @@ This is everything we know about Goodix implementation of fingerprint scanning, 
 Goodix devices are primarily found as embedded sensors in mobile devices like laptops and smartphones. We mostly focus on laptops here, but most of this should translate to smartphones or other devices if needed. The sensors we are working on primarily communicate over USB, though some do use SPI instead. Based on [this page](https://www.goodix.com/en/product/sensors/fingerprint_sensors/capacitive_fingerprint_sensors), future devices will most likely use SPI. Goodix devices are identified by their vendor ID of 27C6. If you have a different vendor ID, this project is likely of very little use to you. The specific device is then identified by it's device ID, such as 532D found on the Dell XPS 13 2-in-1 (7390), which is the device the writer of this documentation has. You can see a full list of the tracked devices in the #readme section of the community discord.
 
 # Encrypted Traffic
-Some devices encrypt their traffic, making it much more difficult to reverse engineer. All devices with encryption discovered so far use TLS with a preshared key to encrypt the traffic. Once that preshared key is known, you can see the traffic clearly. There are a few ways of getting around this:
+Some devices encrypt their traffic, making it much more difficult to reverse engineer. All devices with encryption discovered so far use TLS with a preshared key to encrypt the fingerprint image. Once that preshared key is known, you can see the fingerprint clearly. Commands to and from the device are generally not encrypted and can be seen in plain text. There are a few ways of getting around this:
 
 ### Crack the preshared key that is already present
 By determining the preshared key already on the scanner, we could listen into the traffic on every device. This has obvious security implications, so we won't go into detail here to prevent our efforts from undermining the security of Windows users. It has reportedly been cracked, but we don't recommend this option. If you are looking to dual boot Windows and Linux, this is the only option that allows the scanner to work on both without constant reflashing of firmware.
@@ -15,4 +15,80 @@ Goodix devices use a Trust on First Use model, meaning the preshared key is prov
 ### Disable encryption all together
 The Windows driver reads a few registry keys when it is loaded, with a few debug options that can be enabled. This option hasn't been thoroughly explored and likely won't be since a working method already exists. It may be discovered incidentally through further reverse engineering of the Windows driver
 
-# 
+# Protocol
+Goodix devices use a client-server model for communicating with the driver. The driver can send a request to the device, the device will usually respond with an acknowledgement packet, then it will process the request. For example:
+
+(> indicates driver to device, < indicates device to driver)
+
+> GET_FIRMWARE_VERSION (A command to the device)
+< ACK (Acknowledgement that the 
+< GF5298_GM168SEC_APP_13016
+ 
+This communication is wrapped in the USB protocol and sent in URBs. For fingerprint images, it is also wrapped in TLS encryption as discussed above.
+
+The list of known commands are as follows:
+
+* GOODIX_CMD_NOP (0x00):
+        This command tells the scanner to do nothing, likely used to test communication without actually doing anything. The scanner will just send back an ACK
+    
+    GOODIX_CMD_MCU_GET_IMAGE (0x20):
+        Ask the scanner to return an image, sent back encrypted through TLS
+    
+    GOODIX_CMD_MCU_SWITCH_TO_FDT_DOWN (0x32)
+        Start listening for when a finger is placed on the scanner
+    GOODIX_CMD_MCU_SWITCH_TO_FDT_UP (0x34)
+        Start listneing for when a finger is removed from the scanner
+    
+    GOODIX_CMD_MCU_SWITCH_TO_FDT_MODE (0x36)
+        Unknown
+    GOODIX_CMD_NAV_0 (0x50)
+        Unknown, sent before getting an empty image. Might be related to swipe navigation like on a smartphone? Windows driver doesn't appear to use it
+    GOODIX_CMD_MCU_SWITCH_TO_SLEEP (0x60)
+        Put the scanner in a low power state, appears to be woken up with a GOODIX_CMD_QUERY_MCU_STATE
+    
+    GOODIX_CMD_MCU_SWITCH_TO_IDLE_MODE (0x70)
+        Put the scanner into idle mode to save power
+    
+    GOODIX_CMD_WRITE_SENSOR_REGISTER (0x80)
+        Send a number to the scanner, this is done once before and once after asking for an image from the device, not sure why
+        03 e9 is sent before image is captured
+        02 ea is sent after image is captured
+        
+    
+    GOODIX_CMD_READ_SENSOR_REGISTER (0x82)
+        Retrieve value from scanner's register, this is done only once when the scanner is first initilized
+    
+    GOODIX_CMD_UPLOAD_CONFIG_MCU (0x90)
+        Upload the config for the scanner, the config is just a binary blob, not sure what we are configuring here so its just copied from the windows driver
+    
+    GOODIX_CMD_SET_POWERDOWN_SCAN_FREQUENCY (0x94)
+        Unused
+    
+    GOODIX_CMD_ENABLE_CHIP (0x96)
+        Unused
+    
+    GOODIX_CMD_RESET (0xa2)
+        Reset the sensor, MCU, and/or the copy(?) depending on which flags are set
+    
+    GOODIX_CMD_READ_OTP (0xa6)
+        Get the one time password from the scanner so we can start TLS communication
+    
+    GOODIX_CMD_FIRMWARE_VERSION (0xa8)
+        Gives the string of the current firmware the scanner is running
+    
+    GOODIX_CMD_QUERY_MCU_STATE (0xae)
+        Get the current state of the scanner?
+    GOODIX_CMD_ACK (0xb0)
+        Acknowledge
+    GOODIX_CMD_REQUEST_TLS_CONNECTION (0xd0)
+        Setup secure communication
+    GOODIX_CMD_TLS_SUCCESSFULLY_ESTABLISHED (0xd4)
+        Make sure TLS is working
+    GOODIX_CMD_PRESET_PSK_WRITE (0xe0)
+        Write a new preshared key
+    GOODIX_CMD_PRESET_PSK_READ (0xe4)
+        Checks that the preshared key defined when the firmware was uploaded to the scanner matches what the driver expects
+    GOODIX_CMD_WRITE_FIRMWARE (0xf0)
+        Write firmware to the device, used to update to new firmware or reset the psk if it isn't known
+    GOODIX_CMD_CHECK_FIRMWARE (0xf4)
+        Check the offset, length, and checksum of the firmware on the scanner
