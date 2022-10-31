@@ -19,11 +19,8 @@ The Windows driver reads a few registry keys when it is loaded, with a few debug
 Goodix devices use a client-server model for communicating with the driver. The driver can send a request to the device, the device will usually respond with an acknowledgement packet, then it will process the request. For example:
 
 > (> indicates driver to device, < indicates device to driver)
-
 > \> GET_FIRMWARE_VERSION (A command to the device)
-
 > < ACK (Acknowledgement that the 
-
 > < GF5298_GM168SEC_APP_13016
 
  
