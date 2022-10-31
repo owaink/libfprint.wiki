@@ -21,8 +21,11 @@ Goodix devices use a client-server model for communicating with the driver. The 
 (> indicates driver to device, < indicates device to driver)
 
 \> GET_FIRMWARE_VERSION (A command to the device)
+
 < ACK (Acknowledgement that the 
+
 < GF5298_GM168SEC_APP_13016
+
  
 This communication is wrapped in the USB protocol and sent in URBs. For fingerprint images, it is also wrapped in TLS encryption as discussed above.
 
