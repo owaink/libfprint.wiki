@@ -15,3 +15,4 @@ Goodix devices use a Trust on First Use model, meaning the preshared key is prov
 ### Disable encryption all together
 The Windows driver reads a few registry keys when it is loaded, with a few debug options that can be enabled. This option hasn't been thoroughly explored and likely won't be since a working method already exists. It may be discovered incidentally through further reverse engineering of the Windows driver
 
+# 
