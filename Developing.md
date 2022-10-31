@@ -1,0 +1,1 @@
+Since this project is an extension of libfprint, we use largely the same development suite. The project is written primarily in C, uses Meson as the build system, and most of us use VSCode as an IDE. If you want to start developing and run into roadblocks, ask in the discord
