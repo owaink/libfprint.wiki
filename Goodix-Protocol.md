@@ -20,7 +20,7 @@ Goodix devices use a client-server model for communicating with the driver. The 
 
 (> indicates driver to device, < indicates device to driver)
 
-> GET_FIRMWARE_VERSION (A command to the device)
+\> GET_FIRMWARE_VERSION (A command to the device)
 < ACK (Acknowledgement that the 
 < GF5298_GM168SEC_APP_13016
  
