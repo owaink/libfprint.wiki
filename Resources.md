@@ -12,3 +12,6 @@ https://github.com/mpi3d/goodix-fp-dump
 Low res matching algorithm:
 https://github.com/mpi3d/sigfm
 
+Reverse engineering the Goodix protocol:
+https://blog.th0m.as/misc/fingerprint-reversing/
+
