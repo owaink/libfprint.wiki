@@ -1,0 +1,6 @@
+This is everything we know about Goodix implementation of fingerprint scanning, mainly from reverse engineering the Windows driver. Some of it may be outdated, incomplete, inaccurate, missing, or straight up wrong. If you have any corrections to existing documentation or new information to contribute, feel free to do so. This wiki is an effort to make our documentation more accessible, as most has been left in conversations on discord.
+
+# Goodix Devices
+Goodix devices are primarily found as embedded sensors in mobile devices like laptops and smartphones. We mostly focus on laptops here, but most of this should translate to smartphones or other devices if needed. The sensors we are working on primarily communicate over USB, though some do use SPI instead. Based on [this page](https://www.goodix.com/en/product/sensors/fingerprint_sensors/capacitive_fingerprint_sensors), future devices will most likely use SPI. Goodix devices are identified by their vendor ID of 27C6. If you have a different vendor ID, this project is likely of very little use to you. The specific device is then identified by it's device ID, such as 532D found on the Dell XPS 13 2-in-1 (7390), which is the device the writer of this documentation has. You can see a full list of the tracked devices in the #readme section of the community discord.
+
+# 
