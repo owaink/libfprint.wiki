@@ -28,12 +28,6 @@ This communication is wrapped in the USB protocol and sent in URBs. For fingerpr
 
 The list of known commands are as follows:
 
-* GOODIX_EP_IN_MAX_BUF_SIZE (0x10000)
-* GOODIX_EP_OUT_MAX_BUF_SIZE (0x40)
-* GOODIX_NULL_CHECKSUM (0x88)
-* GOODIX_FLAGS_MSG_PROTOCOL (0xa0)
-* GOODIX_FLAGS_TLS (0xb0)
-* GOODIX_FLAGS_TLS_DATA (0xb2)
 * GOODIX_CMD_NOP (0x00)
 * GOODIX_CMD_MCU_GET_IMAGE (0x20)
 * GOODIX_CMD_MCU_SWITCH_TO_FDT_DOWN (0x32)
