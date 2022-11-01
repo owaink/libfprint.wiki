@@ -18,34 +18,39 @@ The Windows driver reads a few registry keys when it is loaded, with a few debug
 # Protocol
 Goodix devices use a client-server model for communicating with the driver. The driver can send a request to the device, the device will usually respond with an acknowledgement packet, then it will process the request. For example:
 
-(> indicates driver to device, < indicates device to driver)
-\> GET_FIRMWARE_VERSION (A command to the device)
-< ACK (Acknowledgement that the device received the command)
-< GF5298_GM168SEC_APP_13016 (Some sort of reply)
+> (> indicates driver to device, < indicates device to driver)
+
+> \> GET_FIRMWARE_VERSION (A command to the device)
+
+> < ACK (Acknowledgement that the device received the command)
+
+> < GF5298_GM168SEC_APP_13016 (Some sort of reply)
 
  
 This communication is wrapped in the USB protocol and sent in URBs. For fingerprint images, it is also wrapped in TLS encryption as discussed above.
 
 The list of known commands are as follows:
-
-* GOODIX_CMD_NOP (0x00)
-* GOODIX_CMD_MCU_GET_IMAGE (0x20)
-* GOODIX_CMD_MCU_SWITCH_TO_FDT_DOWN (0x32)
-* GOODIX_CMD_MCU_SWITCH_TO_FDT_UP (0x34)
-* GOODIX_CMD_MCU_SWITCH_TO_FDT_MODE (0x36)
-* GOODIX_CMD_NAV_0 (0x50)
-* GOODIX_CMD_MCU_SWITCH_TO_IDLE_MODE (0x70)
-* GOODIX_CMD_WRITE_SENSOR_REGISTER (0x80)
-* GOODIX_CMD_READ_SENSOR_REGISTER (0x82)
-* GOODIX_CMD_UPLOAD_CONFIG_MCU (0x90)
-* GOODIX_CMD_SET_POWERDOWN_SCAN_FREQUENCY (0x94)
-* GOODIX_CMD_ENABLE_CHIP (0x96)
-* GOODIX_CMD_RESET (0xa2)
-* GOODIX_CMD_READ_OTP (0xa6)
-* GOODIX_CMD_FIRMWARE_VERSION (0xa8)
-* GOODIX_CMD_QUERY_MCU_STATE (0xae)
-* GOODIX_CMD_ACK (0xb0)
-* GOODIX_CMD_REQUEST_TLS_CONNECTION (0xd0)
-* GOODIX_CMD_TLS_SUCCESSFULLY_ESTABLISHED (0xd4)
-* GOODIX_CMD_PRESET_PSK_WRITE (0xe0)
-* GOODIX_CMD_PRESET_PSK_READ (0xe4)
+| Command                                        | Description |
+-------------------------------------------------|------------------|
+| GOODIX_CMD_NOP (0x00)                          | This is a [no-operation](https://en.wikipedia.org/wiki/NOP_(code)) command, it does nothing, but is used in this context to test if the device is responding before sending more useful commands |
+| GOODIX_CMD_MCU_GET_IMAGE (0x20)                | Asks the device for a scanner, the reply is sent to the driver TLS encrypted |
+| GOODIX_CMD_MCU_SWITCH_TO_FDT_DOWN (0x32)       | Specifics unknown, current theory is to ask the device to start listening for a finger to be placed on the scanner |
+| GOODIX_CMD_MCU_SWITCH_TO_FDT_UP (0x34)         | Specifics unknown, current theory is to ask the device to start listening for a finger to be lifted from the scanner |
+| GOODIX_CMD_MCU_SWITCH_TO_FDT_MODE (0x36)       | Specifics unknown, current theory is to ask the device to start listening for a finger to be lifted or placed on the scanner |
+| GOODIX_CMD_NAV_0 (0x50)                        | Specifics unknown, current theory is related to swipe navigation for mobile devices, unused on most devices|
+| GOODIX_CMD_MCU_SWITCH_TO_SLEEP (0x60)          | Ask the scanner to go into sleep mode to conserve power, usually woken up with GOODIX_CMD_QUERY_MCU_STATE |
+| GOODIX_CMD_MCU_SWITCH_TO_IDLE_MODE (0x70)      | Ask the scanner to idle to save power, not as deep as sleep mode|
+| GOODIX_CMD_WRITE_SENSOR_REGISTER (0x80)        | |
+| GOODIX_CMD_READ_SENSOR_REGISTER (0x82)         | |
+| GOODIX_CMD_UPLOAD_CONFIG_MCU (0x90)            | |
+| GOODIX_CMD_SET_POWERDOWN_SCAN_FREQUENCY (0x94) | |
+| GOODIX_CMD_ENABLE_CHIP (0x96)                  | |
+| GOODIX_CMD_RESET (0xa2)                        | |
+| GOODIX_CMD_READ_OTP (0xa6)                     | |
+| GOODIX_CMD_FIRMWARE_VERSION (0xa8)             | |
+| GOODIX_CMD_QUERY_MCU_STATE (0xae)              | |
+| GOODIX_CMD_ACK (0xb0)                          | |
+| GOODIX_CMD_REQUEST_TLS_CONNECTION (0xd0)       | |
+| GOODIX_CMD_TLS_SUCCESSFULLY_ESTABLISHED (0xd4) | |
+| GOODIX_CMD_PRESET_PSK_WRITE (0xe0)             | |
+| GOODIX_CMD_PRESET_PSK_READ (0xe4)              | |
