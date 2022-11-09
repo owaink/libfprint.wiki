@@ -2,7 +2,6 @@ Here's a list of notable people involved in the project and what they do. This i
 
 |Name|Timezone|Pronouns|Role|Discord|
 |----|--------|--------|----|-------|
-
 |[MPi3D](https://github.com/mpi3d)|GMT+1|he/him|Project Lead, Developer, Discord Admin|MPi3D#5642| 
 |[Glavon](https://github.com/owaink)|GMT-4|he/him|Developer for 53XD, Documentation Writer, Highly Active in Discord|Glavon#1694|
 |[mincrmatt12](https://github.com/mincrmatt12)|GMT-4|Developer for 5395, Active in Discord|mincrmatt12#3321|
