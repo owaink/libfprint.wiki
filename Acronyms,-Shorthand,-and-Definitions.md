@@ -7,7 +7,6 @@ There's a lot of acronyms, initialisms, and other jargon heavily used in this pr
 |CMD|CoMmanD|Goodix|
 |ACK|ACKnowledge| Industry Standard|
 |MCU|MicroController Unit
-
 This is the actual device we are talking to, this essentially refers to the device but technically the microcontroller and the actual sensor are different|Goodix|
 |PSK|PreShared Key|Goodix|
 |SSM|Sequential State Machine|libfprint|
