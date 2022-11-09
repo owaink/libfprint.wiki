@@ -31,7 +31,7 @@ This communication is wrapped in the USB protocol and sent in URBs. For fingerpr
 
 The list of known commands are as follows:
 | Command                               | Hex|         | Description |
-----------------------------------------|---------|------------------|
+|----------------------------------------|---------|------------------|
 | GOODIX_CMD_NOP| 0x00                          | This is a [no-operation](https://en.wikipedia.org/wiki/NOP_(code)) command, it does nothing, but is used in this context to test if the device is responding before sending more useful commands |
 | GOODIX_CMD_MCU_GET_IMAGE |0x20                | Asks the device for a scanner, the reply is sent to the driver TLS encrypted |
 | GOODIX_CMD_MCU_SWITCH_TO_FDT_DOWN |0x32       | Specifics unknown, current theory is to ask the device to start listening for a finger to be placed on the scanner |
