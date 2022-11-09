@@ -1,7 +1,7 @@
 There's a lot of acronyms, initialisms, and other jargon heavily used in this project with some of it being out own creation, some coming from libfprint, and some lifted from strings in the Goodix Windows drivers. 
 
 |Acronym|Definition|Source|
----------------------------
+|--------|----------|------|
 |FP|FingerPrint, FingerPrint device|libfprint|
 |FPI|FingerPrint Image device|libfprint|
 |CMD|CoManD|Goodix|
