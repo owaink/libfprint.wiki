@@ -4,7 +4,7 @@ There's a lot of acronyms, initialisms, and other jargon heavily used in this pr
 |--------|----------|------|
 |FP|FingerPrint, FingerPrint device|libfprint|
 |FPI|FingerPrint Image device|libfprint|
-|CMD|CoManD|Goodix|
+|CMD|CoMmanD|Goodix|
 |ACK|ACKnowledge| Industry Standard|
 |MCU|MicroController Unit|Goodix|
 |PSK|PreShared Key|Goodix|
