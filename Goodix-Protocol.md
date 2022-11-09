@@ -46,7 +46,7 @@ The list of known commands are as follows:
 | GOODIX_CMD_SET_POWERDOWN_SCAN_FREQUENCY (0x94) | Unused and Unknown|
 | GOODIX_CMD_ENABLE_CHIP (0x96)                  | Unused and Unknown|
 | GOODIX_CMD_RESET (0xa2)                        | Reset the sensor, MCU, and/or the copy(?) depending on which flags are set|
-| GOODIX_CMD_READ_OTP (0xa6)                     | Get the one time password from the scanner so we can start TLS communication|
+| GOODIX_CMD_READ_OTP (0xa6)                     | Read calibration information for the specific, individual sensor|
 | GOODIX_CMD_FIRMWARE_VERSION (0xa8)             | Gives the string of the current firmware the scanner is running |
 | GOODIX_CMD_QUERY_MCU_STATE (0xae)              | Get the current state of the scanner?|
 | GOODIX_CMD_ACK (0xb0)                          | Acknowledge the previous command was received|
